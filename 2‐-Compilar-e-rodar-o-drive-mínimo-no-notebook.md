@@ -10,4 +10,4 @@ Agora, nesta parte, vamos usar o comando "nano probe.c" para abrir o arquivo no 
 ![motificando-o-arquivo-probe](https://github.com/user-attachments/assets/0fe907f8-a962-4559-a49a-335469981608)
 
 
-Para continuarmos, precisamos modificar o arquivo Makefile, novamente vamos abrir ele usando o nano 
+Para continuarmos, precisamos modificar o arquivo "Makefile",então novamente vamos abrir o arquivo usando o "nano Makefile" 
