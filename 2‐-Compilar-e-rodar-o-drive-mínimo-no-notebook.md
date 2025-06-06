@@ -15,6 +15,6 @@ Para continuarmos, precisamos modificar o arquivo "Makefile". Então, novamente 
 ![makefile](https://github.com/user-attachments/assets/97e786f7-a457-4a49-8d73-48a5bec3efcc)
 
 
-Após executarmos todos os passos anterio, seguindo corretamente o roteiro e a pratica do lab-9, vamos executar o comando "make", para buildar nosso drive, caso tudo esteja correto vamos ter uma saída igual como esta a figura abaixo:
+Após executarmos todos os passos anteriores, seguindo corretamente o roteiro e a prática do Lab-9, vamos executar o comando make para buildar nosso driver. Caso tudo esteja correto, teremos uma saída igual à que está na figura abaixo:
 
 ![comando-make](https://github.com/user-attachments/assets/ea4e919d-2a13-41c1-8114-12a43676f265)
