@@ -27,4 +27,19 @@ Para verificar se ele foi removido corretamente, vamos repetir o comando "lsmod 
 ![instalando-o-novo-drive](https://github.com/user-attachments/assets/7be64272-96ce-4966-b5a7-faefb54f8245)
 
 
-Agora para finalizar e finalmente instalar nosso driver USB, vamos executar o comando "sudo insmod probe.ko", se não apresentar nenhum erro no terminal significa que esta tudo correto, para verificarmos vamos executar o comando "lsmod | grep probe", então vamos ter uma respo
+Agora, para finalizar e finalmente instalar nosso driver USB, vamos executar o comando "sudo insmod probe.ko". Se não apresentar nenhum erro no terminal, significa que está tudo correto.
+Para verificarmos o nosso driver instalado, vamos executar o comando lsmod | grep probe. Então, teremos uma resposta com o nome do nosso módulo instalado no kernel ("probe"), o tamanho em bytes e se existe algum processo que está usando ele.
+Outra forma de visualizar é usando o comando lsusb -t, e assim teremos uma resposta detalhada dos drivers USB instalados.
+
+Finalizando a atividade, para mostrar o driver funcionando no notebook, vamos conectar o ESP32 e digitar o comando dmesg, que vai exibir como resposta o buffer de log do kernel. Vamos verificar a mensagem do nosso driver após conectar o ESP32: "SmartLamp: Dispositivo conectado ..." e "usbcore: registered new interface driver smartlamp", conforme vamos mostrar nas imagens a seguir:
+
+
+![novo-drive-instalado-e-funcionando](https://github.com/user-attachments/assets/cc2a69b8-ab21-41d6-905a-ff1203225056)
+
+
+Só um ponto de observação: quando usamos o comando "dmesg | tail -20", fazemos isso para filtrar as últimas informações do buffer de log do kernel.
+Caso contrário, sem esse filtro, ele vai mostrar tudo o que ocorreu no buffer de log desde que o sistema foi iniciado.
+Para corrigir a imagem abaixo, vamos mostrar a resposta esperada.
+
+
+![msg-de-confirmacao-instalacao-sucesso](https://github.com/user-attachments/assets/69510c6b-4947-45ac-9322-675ca0389d17)
