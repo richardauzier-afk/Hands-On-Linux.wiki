@@ -19,6 +19,11 @@ Após executarmos todos os passos anteriores, seguindo corretamente o roteiro e 
 
 ![comando-make](https://github.com/user-attachments/assets/ea4e919d-2a13-41c1-8114-12a43676f265)
 
-Nesta etapa, para verificarmos que tudo ocorreu certo, podemos executar o comando "ls" dentro da pasta e verificar que foi criado o arquivo chamado probe.ko, que é o nosso módulo de instalação do nosso driver USB.
-Antes de continuarmos, vamos executar o comando "lsmod | grep cp210x". Com isso, vamos buscar no sistema de módulos se o módulo padrão do fabricante está instalado. Caso esteja, vamos precisar removê-lo usando o comando "sudo rmmod cp210x".
+Nesta etapa, para verificarmos que tudo ocorreu certo, podemos executar o comando "ls" dentro da pasta e verificar que foi criado o arquivo chamado "probe.ko", que é o nosso módulo de instalação do nosso driver USB.
+Antes de continuarmos a instalação do nosso driver, vamos executar o comando "lsmod | grep cp210x". Com isso, vamos buscar no sistema de módulos se o módulo padrão do fabricante está instalado. Caso esteja (No nosso caso ele esta instalado conforme mostra na figura anexa), vamos precisar removê-lo usando o comando "sudo rmmod cp210x".
 Para verificar se ele foi removido corretamente, vamos repetir o comando "lsmod | grep cp210x". Se a resposta no terminal retornar vazia, significa que foi removido com sucesso. Assim, como vamos demonstrar na figura a seguir:
+
+
+![instalando-o-novo-drive](https://github.com/user-attachments/assets/7be64272-96ce-4966-b5a7-faefb54f8245)
+
+
