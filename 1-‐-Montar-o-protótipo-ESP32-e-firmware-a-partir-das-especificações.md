@@ -81,8 +81,9 @@ GET_LDR
 
 ### Atribuição das tarefas
 
-*  **Firmware**: Richard Auzier
+
 *  **Montagem do protótipo**: Marcelo Peter, Rivanildo e Richard Auzier
+*  **Firmware**: Richard Auzier
 *  **Escrita dessa Wiki**: Richard Auzier
 
 
