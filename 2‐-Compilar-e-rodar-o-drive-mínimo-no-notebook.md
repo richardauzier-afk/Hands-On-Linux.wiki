@@ -12,5 +12,6 @@ Agora, nesta parte, vamos usar o comando "nano probe.c" para abrir o arquivo no 
 
 Para continuarmos, precisamos modificar o arquivo "Makefile". Então, novamente vamos abrir o arquivo usando o comando nano Makefile, para indicarmos o nosso "probe.c". Porém, no Makefile, como o kernel não compila diretamente arquivos ".c", vamos indicar como ".o", pois o kernel trabalha com objetos. A seguir, vamos ilustrar na imagem as mudanças dentro do arquivo da mesma maneira que executamos no lab-9.
 
-![makefile](https://github.com/user-attachments/assets/d09a8f62-f2b7-4fa5-b5e5-77001fbfd0ee)
+![makefile](https://github.com/user-attachments/assets/97e786f7-a457-4a49-8d73-48a5bec3efcc)
+
 
