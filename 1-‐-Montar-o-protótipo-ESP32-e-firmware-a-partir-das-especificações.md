@@ -1,6 +1,8 @@
 # Introdução
 
-O firmware é um software desenvolvido para controlar aspectos básicos do hardware. No nosso contexto escrevemos um firmware para a placa esp32 com o objetivo de controlar um led e um ldr via. Isso é feito através via comunicação serial, utilizando um conjunto de comandos que possibilita ter o controle e obter a intensidade do led assim como do ldr.
+Esta wiki descreve dois processos principais: a montagem do protótipo e a codificação do firmware.
+
+O protótipo é uma montagem simples de um led e um ldr, para a sua montagem utilizamos uma protoboard, led, ldr e resistores. O firmware é um software desenvolvido para controlar aspectos básicos do hardware. No nosso contexto escrevemos um firmware para a placa esp32 com o objetivo de controlar um led e um ldr. Isso é feito através via comunicação serial, utilizando um conjunto de comandos que possibilita ter o controle e obter a intensidade do led assim como do ldr.
 
 # Materiais
 
@@ -11,7 +13,23 @@ O firmware é um software desenvolvido para controlar aspectos básicos do hardw
 - 1 led
 
 
+
 # Metodologia
+
+## Processo de montagem do protótipo
+
+A seguir as portas do esp32 utilizadas:
+
+- GPIO 26: para o led
+- GPIO 34 para o ldr
+
+Para o led, não utilizamos resistor, a porta GPIO 26 alimenta diretamente o led, além da porta GND.
+Para o ldr utilizamos a porta 34, um resistor, uma fonte de 3.3V e outra porta GND. A seguir a foto do nosso protótipo.
+
+![montagem_prototipo](https://github.com/user-attachments/assets/90c0b1e1-c741-4351-ac1e-0a71e229a88e)
+
+
+### Codificação do firmware
 
 O firmware foi desenvolvido, no Arduino IDE, a partir do arquivo _smartlamp.ino_. 
 Nele encontramos as funções padrão setup(), loop() e as nossas funções:
@@ -31,8 +49,8 @@ Para sabermos se o comando foi executado com sucesso ou se houve algum erro, uti
 - **RES SET_LED 1**: o valor inserido é válido 
 - **RES SET_LED -1**: o valor inserido é inválido 
 - **ERR Unkown command**: o comando é inválido
-- **RES GET_LED Y**: a usuária recebe o valor atual do led
-- **RES GET_LDR Z**: a usuária recebe o valor atual do ldr
+- **RES GET_LED _valor_atual_**: a usuária recebe o valor atual do led
+- **RES GET_LDR _valor_atual_**: a usuária recebe o valor atual do ldr
 
 
 # Exemplos
@@ -61,9 +79,10 @@ GET_LDR
 
 
 
- ### Atribuição das tarefas
+### Atribuição das tarefas
+
 *  **Firmware**: Richard Auzier
-*  **Montagem do protótipo**: Marcelo Peter e Rivanildo
+*  **Montagem do protótipo**: Marcelo Peter, Rivanildo e Richard Auzier
 *  **Escrita dessa Wiki**: Richard Auzier
 
 
