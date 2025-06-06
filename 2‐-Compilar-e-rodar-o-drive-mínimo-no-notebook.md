@@ -27,3 +27,4 @@ Para verificar se ele foi removido corretamente, vamos repetir o comando "lsmod 
 ![instalando-o-novo-drive](https://github.com/user-attachments/assets/7be64272-96ce-4966-b5a7-faefb54f8245)
 
 
+Agora para finalizar e finalmente instalar nosso driver USB, vamos executar o comando "sudo insmod probe.ko", se não apresentar nenhum erro no terminal significa que esta tudo correto, para verificarmos vamos executar o comando "lsmod | grep probe", então vamos ter uma respo
