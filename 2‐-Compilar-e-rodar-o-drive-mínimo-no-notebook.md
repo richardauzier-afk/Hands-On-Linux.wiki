@@ -8,6 +8,8 @@ O comando acima fornece informações do dispositivo conectado, estamos interess
 
 ![Indetificando-device](https://github.com/user-attachments/assets/d00645e3-138b-4ade-a267-727d99e1fab7)
 
+Apartir daqui vamos editar o arquivo probe.c, mas para isso certifique-se que no seu terminal linux esteja dentro da pasta smartlamp-kernel-module$. Se sim, prossiga nas instrucoes abaixo.
+
 
 Agora, nesta parte, vamos usar o comando 
 
