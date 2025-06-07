@@ -2,29 +2,30 @@
 
 Esta wiki descreve dois processos principais: a montagem do protótipo e a codificação do firmware.
 
-O protótipo é uma montagem simples de um led e um ldr, para a sua montagem utilizamos uma protoboard, led, ldr e resistores. O firmware é um software desenvolvido para controlar aspectos básicos do hardware. No nosso contexto escrevemos um firmware para a placa esp32 com o objetivo de controlar um led e um ldr. Isso é feito através via comunicação serial, utilizando um conjunto de comandos que possibilita ter o controle e obter a intensidade do led assim como do ldr.
+O protótipo é uma montagem simples de um circuito para o acionamneto de um led e um resistor ldr. Para montagem do protótipo utilizamos os seguintes componentes: uma protoboard, um led, um ldr e um resistor. O firmware é um software desenvolvido para controlar o acionamneto do led e do resistor ldr, ouseja, aspectos básicos do hardware. No nosso contexto escrevemos um firmware para a placa esp32 com o objetivo de controlar um led e um ldr. Isso é feito através via comunicação serial, utilizando um conjunto de comandos que possibilita ter o controle e obter a intensidade do led assim como do ldr.
 
-# Materiais
+# Lista de Materiais
 
-- esp32
+- Esp32
 - Protoboard
 - Jumpers
 - 1 ldr
 - 1 led
-
+- 1 resistores
 
 
 # Metodologia
 
 ## Processo de montagem do protótipo
 
-A seguir as portas do esp32 utilizadas:
+A seguir as portas do Esp32 utilizadas:
 
 - GPIO 26: para o led
 - GPIO 34 para o ldr
 
-Para o led, não utilizamos resistor, a porta GPIO 26 alimenta diretamente o led, além da porta GND.
-Para o ldr utilizamos a porta 34, um resistor, uma fonte de 3.3V e outra porta GND. A seguir a foto do nosso protótipo.
+Para o led utilizamos a porta 26 e um resistor de 10k. A porta GPIO 26 alimenta diretamente o led com uma tensão 3.3v.
+Para o ldr utilizamos a porta 34 e um resistor de 10k, A porta GPIO 34 alimenta diretamente o led com uma tensão 3.3v.
+A seguir a foto do nosso protótipo.
 
 ![montagem_prototipo](https://github.com/user-attachments/assets/90c0b1e1-c741-4351-ac1e-0a71e229a88e)
 
@@ -53,11 +54,15 @@ Para sabermos se o comando foi executado com sucesso ou se houve algum erro, uti
 - **RES GET_LDR _valor_atual_**: a usuária recebe o valor atual do ldr
 
 
-# Exemplos
+# Passo a passo para testes de funcionamento do protótipo implementado
 
-Com o protótipo montado e conectado no seu computador, abra o arquivo _smartlamp.ino_ no arduino IDE.
+Com o protótipo implementado e conectado no seu computador.
 
-Experimente brincar com os comandos no monitor serial da IDE.
+1 - Abra o arquivo _smartlamp.ino_ no arduino IDE.
+
+2 - Carregar o firmware desenvolvido para a Esp32.
+
+3 - Na serial monitor da IDE Arduino, experimente brincar enviando comandos no monitor serial da IDE.
 
 Quer modificar a intensidade do led?
 
@@ -85,6 +90,7 @@ GET_LDR
 *  **Montagem do protótipo**: Marcelo Peter, Rivanildo e Richard Auzier
 *  **Firmware**: Richard Auzier
 *  **Escrita dessa Wiki**: Richard Auzier
+*  **Revisão da Wiki**: Rivanildo
 
 
 
