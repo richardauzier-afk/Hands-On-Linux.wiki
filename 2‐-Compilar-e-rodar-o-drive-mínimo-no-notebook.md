@@ -128,3 +128,11 @@ Para corrigir a imagem abaixo, vamos mostrar a resposta esperada.
 
 
 ![msg-de-confirmacao-instalacao-sucesso](https://github.com/user-attachments/assets/69510c6b-4947-45ac-9322-675ca0389d17)
+
+
+
+#### Atribuição de tarefas
+
+Escrita dessa wiki: Marcelo Peter e Richard Auzier
+Sugestão de organização da pasta no repositório: Richard Auzier
+Código: Marcelo Peter
