@@ -24,8 +24,9 @@ A seguir as portas do Esp32 utilizadas:
 - GPIO 34 para o ldr
 
 Para o led utilizamos a porta 26 e um resistor de 10k. A porta GPIO 26 alimenta diretamente o led com uma tensão 3.3v.
-Para o ldr utilizamos a porta 34 e um resistor de 10k, A porta GPIO 34 alimenta diretamente o led com uma tensão 3.3v.
-A seguir a foto do nosso protótipo.
+Para o ldr utilizamos a porta 34 e um resistor de 10k. A porta GPIO 34 alimenta diretamente o led com uma tensão 3.3v.
+
+A seguir a foto do protótipo implementado.
 
 ![montagem_prototipo](https://github.com/user-attachments/assets/90c0b1e1-c741-4351-ac1e-0a71e229a88e)
 
