@@ -68,7 +68,7 @@ response_buffer[total_received] = '\0';
 
 - Adiciona terminador nulo para identificar que é uma string váida
 
-### Detecção de fim de mensagem:
+### Detecção de fim de mensagem
 
 ```
 if (strchr(response_buffer, '\n') || strchr(response_buffer, '\r')) {
