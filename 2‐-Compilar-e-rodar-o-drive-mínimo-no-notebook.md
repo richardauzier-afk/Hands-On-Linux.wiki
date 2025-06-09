@@ -134,5 +134,7 @@ Para corrigir a imagem abaixo, vamos mostrar a resposta esperada.
 # Atribuição de tarefas
 
 Escrita dessa wiki: Marcelo Peter e Richard Auzier
+
 Sugestão de organização da pasta no repositório: Richard Auzier
+
 Código: Marcelo Peter
