@@ -1,8 +1,8 @@
-# 1. Introdução
+# Introdução
 
 Até então o nosso protótipo possui um firmware que recebe comandos de leitura para o led e ldr e escrita para o led. Após a tarefa anterior, a placa esp32 está retornando o valor do LDR toda vez que ela é inserida ou resetada. Com isso, nesta tarefa, iremos relatar a criação de um driver que irá ler e retornar esse valor numérico. 
 
-### 1.1 Arquivos utilizados
+## 1.1 Arquivos utilizados
 
 - serial.c
 - Makefile
@@ -14,13 +14,17 @@ A primeira coisa que fizemos foi adicionar o VENDOR_ID e PRODUCT_ID no nosso arq
 
 Essa função é responsável por ler a porta serial, identificar a string de desejo (RES GET_LDR <valor>), extrair o <valor> e imprimir o resultado no log do kernel.
 
-### Descrição detalhada da implementação:
-#### Estrutura básica:
+## Descrição da implementação:
+
+### Estrutura básica:
+
 **Mecanismo de repetição**: Utiliza um loop com 10 tentativas (retries) para lidar com falhas temporárias na comunicação USB.
+
 **Buffer estático**: response_buffer armazena dados acumulados entre tentativas, evitando perda parcial de informações.
+
 **Limpeza do buffer**: memset garante inicialização segura do buffer a cada chamada.
 
-#### Leitura USB: 
+### Leitura USB: 
 
 ```
 ret = usb_bulk_msg(smartlamp_device, usb_rcvbulkpipe(smartlamp_device, usb_in),
@@ -28,11 +32,13 @@ ret = usb_bulk_msg(smartlamp_device, usb_rcvbulkpipe(smartlamp_device, usb_in),
 
 ```
 
-- Usa usb_bulk_msg para leitura síncrona de endpoints USB.
-- Limita o tamanho da transferência para evitar estouro de buffer (min(usb_max_size, MAX_RECV_LINE)).
-- Timeout de 1500 ms para evitar bloqueios eternos.
+- Usa **usb_bulk_msg** para leitura da porta serial.
 
-#### Tratamento de erros
+- Limita o tamanho da transferência para evitar estouro de buffer (min(usb_max_size, MAX_RECV_LINE)).
+
+- 1500 ms de espera (timeout)
+
+### Tratamento de erros
 ```
 if (ret) {
     printk(KERN_ERR "SmartLamp: Erro ao ler dados (tentativa %d/10). Código: %d\n", 
@@ -43,11 +49,12 @@ if (ret) {
 ```
 
 - Registra tentativas malsucedidas via printk com nível KERN_ERR.
+
 - Reduz retries e reinicia o loop após falhas.
 
 O tratamento de erros foi fundamental para conseguirmos avançar na tarefa.
 
-#### Acumulação de dados
+### Acumulação de dados
 
 Criamos um vetor chamado **response_buffer** para armazenar os dados lidos, uma vez que a cada loop o vetor **usb_in_buffer** é sobreescrito. 
 
@@ -55,10 +62,47 @@ Criamos um vetor chamado **response_buffer** para armazenar os dados lidos, uma 
 memcpy(response_buffer + total_received, usb_in_buffer, actual_size);
 total_received += actual_size;
 response_buffer[total_received] = '\0';
-
 ```
 
+- Concatena dados recebidos no buffer para resposta
+
+- Adiciona terminador nulo para identificar que é uma string váida
+
+### Detecção de fim de mensagem:
+
+```
+if (strchr(response_buffer, '\n') || strchr(response_buffer, '\r')) {
+            break;
+}
+
+```
+Antes de implementar essa funcionalidade, a leitura estava sendo imprevisível. Tivemos que modificar o firmware também, as funções de escrita na porta serial eram do tipo que não adicionam quebra de linha no final da string. 
+
+
+### Processamento de resposta
+
+```
+        char *clean_response = strim(response_buffer);
+        if (sscanf(clean_response, "RES GET_LDR %d", &LDR_value) == 1) {
+            return LDR_value;
+        }
+```
+
+- Remove espaços e caracteres de controle com strim(função do kernel)
+
+- Extrai o valor númerico usando sscanf. O valor vai ser armazenado em LDR_value que é retornado para a função **usb_probe**().
+
+
+# Discurssão
+
+Uma das grandes dificuldades foi bem trivial, a função base __usb_read_serial__ tinha um loop com um __return 0__, o que encerrava o loop assim que a leitura tinha sucesso. Consequentemente, um único caractere era lido, gastamos algumas horas nesse impasse. Outra dificuldade, foi perceber que a solução para o lixo produzido pela porta serial era pressionar o botão de reset da placa esp32. Talvez seja possível resolver isso escrevendo código, mas nos contentamos em ir pelo caminho mais simples. 
 
 
 
+
+
+# Atribuição de tarefas
+
+- Código: Marcelo Peter e Richard Auzier
+- Relatório: Richard Auzier
 
