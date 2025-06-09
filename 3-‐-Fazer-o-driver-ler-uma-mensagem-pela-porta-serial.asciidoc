@@ -24,7 +24,7 @@ Essa função é responsável por ler a porta serial, identificar a string de de
 
 **Limpeza do buffer**: memset garante inicialização segura do buffer a cada chamada.
 
-### Leitura USB: 
+### Leitura USB
 
 ```
 ret = usb_bulk_msg(smartlamp_device, usb_rcvbulkpipe(smartlamp_device, usb_in),
