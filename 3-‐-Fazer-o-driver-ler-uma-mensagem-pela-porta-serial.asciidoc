@@ -2,7 +2,7 @@
 
 Até então o nosso protótipo possui um firmware que recebe comandos de leitura para o led e ldr e escrita para o led. Após a tarefa anterior, a placa esp32 está retornando o valor do LDR toda vez que ela é inserida ou resetada. Com isso, nesta tarefa, iremos relatar a criação de um driver que irá ler e retornar esse valor numérico. 
 
-## 1.1 Arquivos utilizados
+## Arquivos utilizados
 
 - serial.c
 - Makefile
@@ -96,6 +96,8 @@ Antes de implementar essa funcionalidade, a leitura estava sendo imprevisível. 
 # Discurssão
 
 Uma das grandes dificuldades foi bem trivial, a função base __usb_read_serial__ tinha um loop com um __return 0__, o que encerrava o loop assim que a leitura tinha sucesso. Consequentemente, um único caractere era lido, gastamos algumas horas nesse impasse. Outra dificuldade, foi perceber que a solução para o lixo produzido pela porta serial era pressionar o botão de reset da placa esp32. Talvez seja possível resolver isso escrevendo código, mas nos contentamos em ir pelo caminho mais simples. 
+
+Usar outro vetor para armazenar os valores lidos também foi de grande utilidade pois deixou o loop de leitura mais enxuto, sendo possível o tratamento após toda a leitura ter sido realizada. 
 
 
 
