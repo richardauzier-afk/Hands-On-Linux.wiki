@@ -14,9 +14,9 @@ A primeira coisa que fizemos foi adicionar o VENDOR_ID e PRODUCT_ID no nosso arq
 
 Essa função é responsável por ler a porta serial, identificar a string de desejo (RES GET_LDR <valor>), extrair o <valor> e imprimir o resultado no log do kernel.
 
-## Descrição da implementação:
+## Descrição da implementação
 
-### Estrutura básica:
+### Estrutura básica
 
 **Mecanismo de repetição**: Utiliza um loop com 10 tentativas (retries) para lidar com falhas temporárias na comunicação USB.
 
