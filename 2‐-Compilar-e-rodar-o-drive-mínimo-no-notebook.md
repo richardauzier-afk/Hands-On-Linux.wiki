@@ -12,10 +12,10 @@ Partimos dos seguintes pressupostos:
 - Você sabe identificar quando sair e entrar das/nas pastas 
 - Você sabe identificar quando abrir um arquivo (utilize o editor de texto da sua preferência)
 
-## Metodologia 
+# Metodologia 
 
 
-#### Identificando o Vendor ID e o product ID
+## Identificando o Vendor ID e o product ID
 
 Precisamos saber o Vendor ID e o Product ID da placa em uso, para isso execute o seguinte comando que fornece informações sobre o dispositivo conectado.
 
@@ -28,7 +28,7 @@ O Vendor ID é um número hexadecimal que identifica o fabricante do dispositivo
 ![Indetificando-device](https://github.com/user-attachments/assets/d00645e3-138b-4ade-a267-727d99e1fab7)
 
 
-#### Adicionando o Vendor ID e o product ID no arquivo probe.c
+## Adicionando o Vendor ID e o product ID no arquivo probe.c
 
 Precisamos inserir o Vendor ID e o product ID no código, conforme a figura abaixo
 
@@ -126,12 +126,12 @@ fazemos isso para filtrar as últimas informações do buffer de log do kernel.
 Caso contrário, sem esse filtro, ele vai mostrar tudo o que ocorreu no buffer de log desde que o sistema foi iniciado.
 Para corrigir a imagem abaixo, vamos mostrar a resposta esperada.
 
-
+ 
 ![msg-de-confirmacao-instalacao-sucesso](https://github.com/user-attachments/assets/69510c6b-4947-45ac-9322-675ca0389d17)
 
 
 
-#### Atribuição de tarefas
+# Atribuição de tarefas
 
 Escrita dessa wiki: Marcelo Peter e Richard Auzier
 Sugestão de organização da pasta no repositório: Richard Auzier
