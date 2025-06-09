@@ -4,7 +4,7 @@ Esta wiki descreve dois processos principais: a montagem do protótipo e a codif
 
 O protótipo é uma montagem simples de um circuito para o acionamneto de um led e um resistor ldr. Para montagem do protótipo utilizamos os seguintes componentes: uma protoboard, um led, um ldr e um resistor. O firmware é um software desenvolvido para controlar o acionamneto do led e do resistor ldr, ouseja, aspectos básicos do hardware. No nosso contexto escrevemos um firmware para a placa esp32 com o objetivo de controlar um led e um ldr. Isso é feito através via comunicação serial, utilizando um conjunto de comandos que possibilita ter o controle e obter a intensidade do led assim como do ldr.
 
-# Lista de Materiais
+## Lista de Materiais
 
 - Esp32
 - Protoboard
@@ -31,7 +31,7 @@ A seguir a foto do protótipo implementado.
 ![montagem_prototipo](https://github.com/user-attachments/assets/90c0b1e1-c741-4351-ac1e-0a71e229a88e)
 
 
-### Codificação do firmware
+## Codificação do firmware
 
 O firmware foi desenvolvido, no Arduino IDE, a partir do arquivo _smartlamp.ino_. 
 Nele encontramos as funções padrão setup(), loop() e as nossas funções:
@@ -55,7 +55,7 @@ Para sabermos se o comando foi executado com sucesso ou se houve algum erro, uti
 - **RES GET_LDR _valor_atual_**: a usuária recebe o valor atual do ldr
 
 
-# Passo a passo para testes de funcionamento do protótipo implementado
+## Passo a passo para testes de funcionamento do protótipo implementado
 
 Com o protótipo implementado e conectado no seu computador.
 
@@ -85,7 +85,7 @@ GET_LDR
 
 
 
-### Atribuição das tarefas
+# Atribuição das tarefas
 
 
 *  **Montagem do protótipo**: Marcelo Peter, Rivanildo e Richard Auzier
