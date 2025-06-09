@@ -32,4 +32,5 @@ https://github.com/user-attachments/assets/7e49c271-aed4-4f0a-ac2e-c1f7e87a3229
 # Atribuição de tarefas
 
 Código: Marcelo Peter, Richard Auzier e Rivanildo Duarte
+
 Relatório: Marcelo Peter e Richard Auzier
